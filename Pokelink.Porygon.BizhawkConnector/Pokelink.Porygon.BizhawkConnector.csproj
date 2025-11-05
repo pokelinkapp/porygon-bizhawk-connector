@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <UseWindowsForms>true</UseWindowsForms>
+        <TargetFramework>net48</TargetFramework>
+        <LangVersion>12</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Costura.Fody" Version="6.0.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Google.Protobuf" Version="3.32.1" />
+        <PackageReference Include="Grpc.Tools" Version="2.72.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="System.Windows.Forms" Version="4.0.0.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Protobuf Include="$(ProjectDir)..\Pokelink.Porygon.Protobuf\*.proto">
+            <Link>Proto/%(Filename).proto</Link>
+            <GrpcServices>Both</GrpcServices>
+            <Access>Public</Access>
+            <ProtoCompile>True</ProtoCompile>
+            <CompileOutputs>True</CompileOutputs>
+            <OutputDir>obj\$(Configuration)\$(ContainerTaskFramework)\Proto</OutputDir>
+            <Generator>MSBuild:Compile</Generator>
+        </Protobuf>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Dependencies\BizHawk\src\BizHawk.Client.Common\BizHawk.Client.Common.csproj"/>
+        <ProjectReference Include="..\Dependencies\BizHawk\src\BizHawk.Common\BizHawk.Common.csproj"/>
+        <ProjectReference Include="..\Dependencies\BizHawk\src\BizHawk.Emulation.Common\BizHawk.Emulation.Common.csproj"/>
+    </ItemGroup>
+
+    <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Debug'">
+        <ItemGroup>
+            <FilesToCopy Include="$(TargetDir)/$(AssemblyName).dll"/>
+            <FilesToCopy Include="$(TargetDir)/$(AssemblyName).pdb"/>
+            <FilesToCopy Include="$(TargetDir)/Google.Protobuf.dll"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(ProjectDir)/../Dependencies/BizHawk/output/ExternalTools/"/>
+    </Target>
+
+</Project>

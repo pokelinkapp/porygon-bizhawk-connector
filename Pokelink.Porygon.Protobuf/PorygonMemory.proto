@@ -1,0 +1,38 @@
+syntax = "proto3";
+package Pokelink.Porygon.Proto;
+
+enum MemoryRequestType {
+  READ = 0;
+  WRITE = 1;
+  FREEZE = 2;
+  UNFREEZE = 3;
+}
+
+message MemoryCondition {
+  uint32 Address = 1;
+  uint32 Length = 2;
+  bytes Compare = 3;
+}
+
+message MemoryRequestGroup {
+  uint32 Id = 1;
+  MemoryRequestType Type = 2;
+  repeated MemoryRequest Requests = 3;
+}
+
+message MemoryRequest {
+  uint32 Address = 3;
+  optional uint32 Length = 4;
+  optional bytes Data = 5;
+  repeated MemoryCondition Conditions = 6;
+}
+
+message MemoryResponseGroup {
+  uint32 Id = 1;
+  repeated MemoryResponse Responses = 2;
+}
+
+message MemoryResponse {
+  bool Success = 2;
+  optional bytes Data = 3;
+}

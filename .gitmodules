@@ -1,0 +1,3 @@
+[submodule "Dependencies/BizHawk"]
+	path = Dependencies/BizHawk
+	url = https://github.com/TASEmulators/BizHawk.git
